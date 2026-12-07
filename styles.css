@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f6f7f9;
+  color: #1a1d21;
+  line-height: 1.5;
+}
+header { padding: 2rem 1rem 1rem; text-align: center; }
+header h1 { margin: 0; font-size: 1.9rem; }
+.sub { color: #5b6470; margin: 0.4rem 0 0; }
+main { max-width: 960px; margin: 0 auto; padding: 0 1rem 2rem; }
+.card {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.card h2 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.grid .card { margin-bottom: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+button {
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:not(:disabled):hover { background: #1d4ed8; }
+.check { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 0.95rem; }
+.status { margin: 0.8rem 0 0; }
+.support { color: #6b7280; font-size: 0.85rem; margin: 0.4rem 0 0; }
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374151;
+  background: #eef2f7;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  vertical-align: middle;
+}
+.values > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed #eef0f2;
+}
+.values > div:last-child { border-bottom: none; }
+.axis { font-weight: 600; color: #4b5563; }
+.val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; }
+.unit { color: #6b7280; font-size: 0.85rem; }
+.derived { margin: 0.6rem 0 0; color: #374151; }
+.arrow { display: inline-block; font-size: 1.2rem; transition: transform 0.2s linear; }
+#chart { width: 100%; height: auto; background: #fbfcfd; border: 1px solid #e3e6ea; border-radius: 8px; }
+.hint { color: #6b7280; font-size: 0.9rem; margin: 0.6rem 0 0; }
+.count { color: #2563eb; font-size: 0.95rem; }
+footer { text-align: center; color: #6b7280; font-size: 0.85rem; padding: 0 1rem 2rem; }
+code { background: #eef2f7; padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.9em; }
