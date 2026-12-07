@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Sensor Tester — Accelerometer, Gyroscope, Magnetometer &amp; Light</title>
+<meta name="description" content="Test your device's motion and environment sensors right in the browser: accelerometer, gyroscope, magnetometer, ambient light and orientation. No install, with a built-in simulator.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Web Sensor Tester</h1>
+  <p class="sub">Accelerometer · Gyroscope · Magnetometer · Ambient Light — right in your browser. No install.</p>
+</header>
+
+<main>
+  <section class="controls card">
+    <div class="row">
+      <button id="startBtn">Start sensors</button>
+      <button id="stopBtn" disabled>Stop</button>
+      <label class="check"><input type="checkbox" id="simToggle"> Simulator (no hardware needed)</label>
+      <label class="check"><input type="checkbox" id="recordToggle" checked> Record samples</label>
+    </div>
+    <p id="status" class="status">Idle. Press “Start sensors” — on iOS you will be asked for motion permission.</p>
+    <p id="support" class="support"></p>
+  </section>
+
+  <section class="grid">
+    <article class="card sensor" id="card-accel">
+      <h2>Accelerometer <span class="badge" data-badge="accel">—</span></h2>
+      <div class="values">
+        <div><span class="axis">X</span><span class="val" id="ax">—</span><span class="unit">m/s²</span></div>
+        <div><span class="axis">Y</span><span class="val" id="ay">—</span><span class="unit">m/s²</span></div>
+        <div><span class="axis">Z</span><span class="val" id="az">—</span><span class="unit">m/s²</span></div>
+        <div><span class="axis">|a|</span><span class="val" id="amag">—</span><span class="unit">m/s²</span></div>
+      </div>
+      <p class="derived">Pitch <b id="pitch">—</b>° · Roll <b id="roll">—</b>°</p>
+    </article>
+
+    <article class="card sensor" id="card-gyro">
+      <h2>Gyroscope <span class="badge" data-badge="gyro">—</span></h2>
+      <div class="values">
+        <div><span class="axis">X</span><span class="val" id="gx">—</span><span class="unit">°/s</span></div>
+        <div><span class="axis">Y</span><span class="val" id="gy">—</span><span class="unit">°/s</span></div>
+        <div><span class="axis">Z</span><span class="val" id="gz">—</span><span class="unit">°/s</span></div>
+        <div><span class="axis">|ω|</span><span class="val" id="gmag">—</span><span class="unit">°/s</span></div>
+      </div>
+      <p class="derived">Rotation rate around each axis.</p>
+    </article>
+
+    <article class="card sensor" id="card-mag">
+      <h2>Magnetometer <span class="badge" data-badge="mag">—</span></h2>
+      <div class="values">
+        <div><span class="axis">X</span><span class="val" id="mx">—</span><span class="unit">µT</span></div>
+        <div><span class="axis">Y</span><span class="val" id="my">—</span><span class="unit">µT</span></div>
+        <div><span class="axis">Z</span><span class="val" id="mz">—</span><span class="unit">µT</span></div>
+        <div><span class="axis">|B|</span><span class="val" id="mmag">—</span><span class="unit">µT</span></div>
+      </div>
+      <p class="derived">Compass heading <b id="heading">—</b>° <span id="compassArrow" class="arrow">↑</span></p>
+    </article>
+
+    <article class="card sensor" id="card-light">
+      <h2>Ambient Light <span class="badge" data-badge="light">—</span></h2>
+      <div class="values">
+        <div><span class="axis">Lux</span><span class="val" id="lux">—</span><span class="unit">lx</span></div>
+      </div>
+      <p class="derived">Condition: <b id="lightBand">—</b></p>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>Live chart — acceleration magnitude</h2>
+    <canvas id="chart" width="900" height="180"></canvas>
+    <p class="hint">Tilt, shake or rotate your device and watch the trace. The simulator draws a sine wave so you can try the UI on a desktop.</p>
+  </section>
+
+  <section class="card">
+    <h2>Recorded samples <span id="sampleCount" class="count">0</span></h2>
+    <div class="row">
+      <button id="exportCsvBtn" disabled>Download CSV</button>
+      <button id="exportJsonBtn" disabled>Download JSON report</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+    <p class="hint">Samples stay in your browser — nothing is uploaded.</p>
+  </section>
+
+  <section class="card">
+    <h2>What this checks</h2>
+    <ul>
+      <li><b>Motion sensors</b> — useful when building AR, games or fitness features that read device motion.</li>
+      <li><b>Permissions</b> — iOS Safari requires a user gesture to grant motion access; this page requests it on tap.</li>
+      <li><b>Fallbacks</b> — when the Generic Sensor API is unavailable, legacy <code>devicemotion</code> / <code>deviceorientation</code> events are used instead.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Web Sensor Tester — open source (MIT). Runs entirely in your browser; no data leaves your device.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
